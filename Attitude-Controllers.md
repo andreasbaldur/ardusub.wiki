@@ -1,3 +1,4 @@
+The attitude controllers are defined in: ardusub/libraries/AC_AttitudeControl/AC_AttitudeControl_Multi.h
 ```c++
 // Roll/pitch rate controllers
 #define AC_ATC_MULTI_RATE_RP_P           0.135f
