@@ -1,3 +1,9 @@
+Main control loop rate (config.h)
+```c++
+# define MAIN_LOOP_RATE    400
+# define MAIN_LOOP_SECONDS 0.0025f
+```
+
 The attitude controllers are defined in: ardusub/libraries/AC_AttitudeControl/AC_AttitudeControl_Multi.h
 ```c++
 // Roll/pitch rate controllers
