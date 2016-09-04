@@ -1,0 +1,1 @@
+The RC-override commands send via the ROS package mavros, are perceived as radio signals in the ArduSub framework.  The Sub::rc_loop() is scheduled at 100 Hz which calls the read_radio() function.
