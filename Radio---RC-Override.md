@@ -11,4 +11,11 @@ void Sub::default_dead_zones()
     channel_forward->set_default_dead_zone(30);
     channel_lateral->set_default_dead_zone(30);
 }
-´´´
+```
+The _radio_trim variable is equal to 1500.
+
+## CH_Channel
+Two types of RC-Channels can be configured.
+* RC_CHANNEL_TYPE_RANGE
+* RC_CHANNEL_TYPE_ANGLE / RC_CHANNEL_TYPE_ANGLE_RAW
+when an RC-override command (with value 1100 to 1900) is sent to a channel, this value is being translated into a control input (_control_in) using the `RC_Channel::set_pwm(int16_t pwm)` function. The _control_in is what is being used by the controllers. Note that the dead_zone is now used.
