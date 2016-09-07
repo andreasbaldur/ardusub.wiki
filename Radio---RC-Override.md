@@ -40,4 +40,4 @@ float Sub::get_pilot_desired_yaw_rate(int16_t stick_angle)
 The parameter g.acro_yaw_p = 4.5 (has been verified by test).
 
 ## Yaw acceleration limit
-In **control_althold.cpp** after the target_yaw_rate has been computed, it is used by the `attitude_control.input_euler_angle_roll_pitch_euler_rate_yaw_smooth` which will check if a yaw acceleration limit is applied `if (get_accel_yaw_max_radss() > 0.0f) {..}`. It has been verified in practice that `get_accel_yaw_max_radss()` indeed does return 0.
+In **control_althold.cpp** after the target_yaw_rate has been computed, it is used by the `attitude_control.input_euler_angle_roll_pitch_euler_rate_yaw_smooth` which will check if a yaw acceleration limit is applied `if (get_accel_yaw_max_radss() > 0.0f) {..}`. It has been verified in practice that `get_accel_yaw_max_radss()` indeed does return 0. This means that the yaw rate target is sent directly to the yaw rate PI controller.
