@@ -24,3 +24,8 @@ For example: For the channel_yaw, an RC-override command of:
 * _radio_in = 1100 => _control_in = -4500
 * 1460 < _radio_in < 1540 => _control_in = 0
 * _radio_in = 1900 => 4500
+
+## Computing desired yaw rate from _control_in:
+```c++
+float target_yaw_rate = get_pilot_desired_yaw_rate(channel_yaw->get_control_in());
+```
