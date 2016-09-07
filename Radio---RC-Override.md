@@ -27,5 +27,14 @@ For example: For the channel_yaw, an RC-override command of:
 
 ## Computing desired yaw rate from _control_in:
 ```c++
+// control_althold.cpp
 float target_yaw_rate = get_pilot_desired_yaw_rate(channel_yaw->get_control_in());
+// Attitude.cpp
+float Sub::get_pilot_desired_yaw_rate(int16_t stick_angle)
+{
+    // convert pilot input to the desired yaw rate
+    return stick_angle * g.acro_yaw_p;
+}
 ```
+
+The parameter g.acro_yaw_p = 4.5 (has been verified by test).
