@@ -8,7 +8,6 @@ The loop which runs the attitude (and depth) controllers are the `void Sub::fast
 // Main loop - 400hz
 void Sub::fast_loop()
 {
-
     // IMU DCM Algorithm
     read_AHRS();
 
