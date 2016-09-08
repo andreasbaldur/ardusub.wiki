@@ -50,8 +50,10 @@ void AC_AttitudeControl::input_euler_angle_roll_pitch_euler_rate_yaw_smooth(floa
     // Convert from centidegrees on public interface to radians
     float euler_yaw_rate_rads = radians(euler_yaw_rate_cds*0.01f); // psi_dot_des
 
-    _att_target_euler_rate_rads.z = euler_yaw_rate_rads;    // := psi_des(k) = r_des(k)
+    // Save the desired Euler yaw rate (:= psi_des(k) = r_des(k))
+    _att_target_euler_rate_rads.z = euler_yaw_rate_rads;
 
+    // Compute desired yaw angle using Euler integration
     update_att_target_yaw(_att_target_euler_rate_rads.z, AC_ATTITUDE_RATE_STAB_YAW_OVERSHOOT_ANGLE_MAX_RAD);
 
     euler_rate_to_ang_vel(_att_target_euler_rad, _att_target_euler_rate_rads, _att_target_ang_vel_rads);
@@ -59,6 +61,24 @@ void AC_AttitudeControl::input_euler_angle_roll_pitch_euler_rate_yaw_smooth(floa
     attitude_controller_run_euler(_att_target_euler_rad, _att_target_ang_vel_rads);
 ```
 
+```c++
+void AC_AttitudeControl::update_att_target_yaw(float euler_yaw_rate_rads, float overshoot_max_rad)
+{
+    // Compute constrained angle error
+    float angle_error = constrain_float(wrap_PI(_att_target_euler_rad.z - _ahrs.yaw), -overshoot_max_rad, overshoot_max_rad);
+
+    // Update attitude target from constrained angle error
+    // Denne udregner den nuværende ønskede yaw-vinkel.
+    _att_target_euler_rad.z = angle_error + _ahrs.yaw;
+
+    // Increment the attitude target
+    // Givet at der er et ønske om at ændre hastighed, så beregnes her den nye ønskede orientering
+    _att_target_euler_rad.z += euler_yaw_rate_rads * _dt;   // psi_des(k+1) := psi_des(k) + r_des(k) * dt, dvs. den ønskede vinkel til næste tidsskridt
+
+    // I og med at vi arbejder med en vinkel, så sikres at den stadig ligger i 2pi området.
+    _att_target_euler_rad.z = wrap_2PI(_att_target_euler_rad.z);
+}
+```
 
 ## Attitude Rate Controllers
 
