@@ -73,12 +73,13 @@ void AC_AttitudeControl::input_euler_angle_roll_pitch_euler_rate_yaw_smooth(floa
 ```
 
 It is found that though it may seem that there are in fact attitude feedforward, a terminal printout shows that the P-gain is fact 0. In conclusion: All that:
+
 ```c++
 attitude_control.input_euler_angle_roll_pitch_euler_rate_yaw_smooth(target_roll, target_pitch, target_yaw_rate, get_smoothing_gain())
 ```
-does is
+does is to compute the **angular velocity** in the BODY-frame given the Euler yaw rate and current orientation.
 
 ## Attitude Rate Controllers
-
+This is a set of PI controllers...
 
 
