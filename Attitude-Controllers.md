@@ -72,7 +72,11 @@ void AC_AttitudeControl::input_euler_angle_roll_pitch_euler_rate_yaw_smooth(floa
     attitude_controller_run_euler(_att_target_euler_rad, _att_target_ang_vel_rads);
 ```
 
-It is found that though it may seem that there are in fact attitude feedforward, a terminal printout shows that the P-gain is fact 0.
+It is found that though it may seem that there are in fact attitude feedforward, a terminal printout shows that the P-gain is fact 0. In conclusion: All that:
+```c++
+attitude_control.input_euler_angle_roll_pitch_euler_rate_yaw_smooth(target_roll, target_pitch, target_yaw_rate, get_smoothing_gain())
+```
+does is
 
 ## Attitude Rate Controllers
 
