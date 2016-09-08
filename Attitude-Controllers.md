@@ -50,16 +50,25 @@ void AC_AttitudeControl::input_euler_angle_roll_pitch_euler_rate_yaw_smooth(floa
     // Convert from centidegrees on public interface to radians
     float euler_yaw_rate_rads = radians(euler_yaw_rate_cds*0.01f); // psi_dot_des
 
-    // Save the desired Euler yaw rate (:= psi_des(k) = r_des(k))
+    // Save the desired Euler yaw rate (:= psi_dot_des(k) = r_des(k))
     _att_target_euler_rate_rads.z = euler_yaw_rate_rads;
 
-    // Compute desired yaw angle at next time step using Euler integration
-    // psi_des(k+1) = psi_des(k) + r_des(k) * dt
+    // Compute desired yaw angle at next time step using Euler integration of desired yaw rate
+    // psi_des(k+1) = psi_des(k) + psi_dot_des(k) * dt
     // Result is saved in: _att_target_euler_rad.z
+    // The output rate is used to update the attitude target Euler angles and is fed forward into the rate controller.
     update_att_target_yaw(_att_target_euler_rate_rads.z, AC_ATTITUDE_RATE_STAB_YAW_OVERSHOOT_ANGLE_MAX_RAD);
 
+    // Convert euler angle derivative of desired attitude into a body-frame angular velocity vector for feedforward
+    // Inputs: [phi_dot,theta_dot,psi_dot]_des(k) := _att_target_euler_rate_rads
+    //         [phi,theta,psi]_des(k+1) := _att_target_euler_rad
+    // Output: [p,q,r]_des(k) := _att_target_ang_vel_rads
+    // Note: if roll and pitch are stabilized to 0, then this function simply applies the identity matrix to the attitude target euler rates leaving them unchanged.
     euler_rate_to_ang_vel(_att_target_euler_rad, _att_target_euler_rate_rads, _att_target_ang_vel_rads);
 
+    // Call attitude controller, where:
+    // _att_target_euler_rad := desired attitude at next time step (k+1)
+    // _att_target_ang_vel_rads := desired angular velocity at current time step (k)
     attitude_controller_run_euler(_att_target_euler_rad, _att_target_ang_vel_rads);
 ```
 
