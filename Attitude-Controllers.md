@@ -41,6 +41,8 @@ void Sub::althold_run()
 }
 ```
 
+## Attitude Controllers
+
 ## Attitude Rate Controllers
 
 
