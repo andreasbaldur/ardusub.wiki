@@ -53,7 +53,8 @@ void AC_AttitudeControl::input_euler_angle_roll_pitch_euler_rate_yaw_smooth(floa
     // Save the desired Euler yaw rate (:= psi_des(k) = r_des(k))
     _att_target_euler_rate_rads.z = euler_yaw_rate_rads;
 
-    // Compute desired yaw angle using Euler integration
+    // Compute desired yaw angle at next time step using Euler integration
+    // psi_des(k+1) = psi_des(k) + r_des(k) * dt
     update_att_target_yaw(_att_target_euler_rate_rads.z, AC_ATTITUDE_RATE_STAB_YAW_OVERSHOOT_ANGLE_MAX_RAD);
 
     euler_rate_to_ang_vel(_att_target_euler_rad, _att_target_euler_rate_rads, _att_target_ang_vel_rads);
