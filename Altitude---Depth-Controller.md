@@ -48,3 +48,14 @@ The control parameters are defined in _ArduSub/config.h_ as:
 // the acceleration used to define the distance-velocity curve
 #define ALT_HOLD_ACCEL_MAX 250    // if you change this you must also update the duplicate declaration in AC_WPNav.h
 ```
+
+Be aware when investigating the controller parameters. One can easily be fooled! At first, it seems like parameters are defined in _config.h_, but when the actual PID parameters are printed to the terminal, some quite different values will show up:
+```c++
+    gcs_send_text_fmt(MAV_SEVERITY_INFO, "g.pid_accel_z.kP() = %f",(float)(g.pid_accel_z.kP()));    // 1.0
+    gcs_send_text_fmt(MAV_SEVERITY_INFO, "g.pid_accel_z.kI() = %f",(float)(g.pid_accel_z.kI()));    // 3.0
+    gcs_send_text_fmt(MAV_SEVERITY_INFO, "g.pid_accel_z.kD() = %f",(float)(g.pid_accel_z.kD()));    // 0.0
+    gcs_send_text(MAV_SEVERITY_INFO,"---");
+    gcs_send_text_fmt(MAV_SEVERITY_INFO, "g.p_alt_hold.kP() = %f",(float)(g.p_alt_hold.kP()));      // 3.0
+    gcs_send_text(MAV_SEVERITY_INFO,"---");
+    gcs_send_text_fmt(MAV_SEVERITY_INFO, "g.p_vel_z.kP() = %f",(float)(g.p_vel_z.kP()));            // 8.0
+```
