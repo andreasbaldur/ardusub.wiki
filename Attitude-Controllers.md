@@ -42,7 +42,15 @@ void Sub::althold_run()
 In other words, the desired yaw rate target (psi_dot is the yaw Euler angle derivative) is read. This is sent to the attitude controller along with roll and pitch target angles. The smoothing gain only applies to the roll/pitch control system.
 
 ## Attitude Controllers
-Here the functionality of `attitude_control.input_euler_angle_roll_pitch_euler_rate_yaw_smooth(...)` will be discussed. Looking into the code, it becomes clear 
+Here the functionality of `attitude_control.input_euler_angle_roll_pitch_euler_rate_yaw_smooth(...)` will be discussed. Looking into the code, it becomes clear that a lot of things are going on.
+
+```c++
+void AC_AttitudeControl::input_euler_angle_roll_pitch_euler_rate_yaw_smooth(float euler_roll_angle_cd, float euler_pitch_angle_cd, float euler_yaw_rate_cds, float smoothing_gain)
+{
+    // Convert from centidegrees on public interface to radians
+    float euler_yaw_rate_rads = radians(euler_yaw_rate_cds*0.01f); // psi_dot_des
+```
+
 
 ## Attitude Rate Controllers
 
