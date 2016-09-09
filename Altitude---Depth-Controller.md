@@ -50,3 +50,15 @@ rosrun mavros mavparam get ACCEL_Z_D
 rosrun mavros mavparam get POS_Z_P
 ```
 These values will overwrite the ones defined in _config.h_
+
+## Internal variables
+```
+  _throttle_hover:    0.5
+  _speed_down_cms: -150.0
+    _speed_up_cms:  250.0
+       _speed_cms:  500.0
+     _accel_z_cms:  250.0
+_accel_last_z_cms:    0.0
+       _accel_cms:  100.0
+      _jerk_cmsss: 1700.0
+```
