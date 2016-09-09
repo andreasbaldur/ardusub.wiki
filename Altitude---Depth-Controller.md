@@ -62,3 +62,17 @@ _accel_last_z_cms:    0.0
        _accel_cms:  100.0
       _jerk_cmsss: 1700.0
 ```
+
+## Altitude Control Loop
+
+```c++
+    // get pilot desired climb rate
+    float target_climb_rate = get_pilot_desired_climb_rate(channel_throttle->get_control_in());
+    target_climb_rate = constrain_float(target_climb_rate, -g.pilot_velocity_z_max, g.pilot_velocity_z_max);
+
+    // compute and set target-depth level based on user input
+    pos_control.set_alt_target_from_climb_rate_ff(target_climb_rate, G_Dt, false);
+
+    // run the z-position control loop
+    pos_control.update_z_controller();
+```
