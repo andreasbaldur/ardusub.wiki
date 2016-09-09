@@ -66,6 +66,8 @@ _accel_last_z_cms:    0.0
 ## Altitude Control Loop
 
 ```c++
+void Sub::althold_run()
+{
     // get pilot desired climb rate
     float target_climb_rate = get_pilot_desired_climb_rate(channel_throttle->get_control_in());
     target_climb_rate = constrain_float(target_climb_rate, -g.pilot_velocity_z_max, g.pilot_velocity_z_max);
@@ -75,4 +77,5 @@ _accel_last_z_cms:    0.0
 
     // run the z-position control loop
     pos_control.update_z_controller();
+}
 ```
