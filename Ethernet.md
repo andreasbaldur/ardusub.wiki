@@ -6,5 +6,5 @@ iface eth1 inet static
    address 10.0.0.10
    netmask 255.255.255.0
 
-$ sudo ifdown eth0 && sudo ifup eth0
+$ sudo ifdown eth1 && sudo ifup eth1
 ```
