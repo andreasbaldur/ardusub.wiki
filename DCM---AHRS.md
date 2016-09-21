@@ -1,3 +1,4 @@
+ArduSub.cpp:
 ```c++
 // Main loop - 400hz
 void Sub::fast_loop()
@@ -14,4 +15,10 @@ void Sub::read_AHRS(void)
     //-----------------------------------------------
     ahrs.update();
 }
+```
+Sub.h
+```c++
+#include <AP_AHRS/AP_AHRS.h>
+
+AP_AHRS_NavEKF ahrs{ins, barometer, gps, rangefinder, EKF, EKF2, AP_AHRS_NavEKF::FLAG_ALWAYS_USE_EKF};
 ```
