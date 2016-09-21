@@ -26,3 +26,5 @@ NavEKF EKF{&ahrs, barometer, rangefinder};
 NavEKF2 EKF2{&ahrs, barometer, rangefinder};
 AP_AHRS_NavEKF ahrs{ins, barometer, gps, rangefinder, EKF, EKF2, AP_AHRS_NavEKF::FLAG_ALWAYS_USE_EKF};
 ```
+
+Looking at the "libraries/AP_AHRS" folder, there seems to be two ways of doing AHRS. One is using DCM and one is using NavEKF. See the "AHRS_Test.cpp" for an example.
